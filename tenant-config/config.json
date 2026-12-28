@@ -1,0 +1,103 @@
+{
+  "defaultTimeZone": "UTC",
+  "defaultCurrency": "USD",
+  "defaultTermDuration": 30,
+  "defaultDurationBasis": "days",
+  "accounts": {
+    "ConsumerAccount": {
+      "displayName": "Consumer Account",
+      "data": {
+        "firstName": { "displayName": "First Name", "type": "string", "maxLength": 100 },
+        "lastName": { "displayName": "Last Name", "type": "string", "maxLength": 100 },
+        "email": { "displayName": "Email", "type": "string?", "maxLength": 200 }
+      },
+      "abstract": false
+    }
+  },
+  "products": {
+    "TravelInsurance": {
+      "displayName": "Travel Insurance",
+      "eligibleAccountTypes": ["ConsumerAccount"],
+      "contents": ["Traveler+"],
+      "charges": ["Premium"],
+      "data": {
+        "tripDestination": { "displayName": "Trip Destination", "type": "string", "maxLength": 100 },
+        "departureDate": { "displayName": "Departure Date", "type": "date" },
+        "returnDate": { "displayName": "Return Date", "type": "date" }
+      },
+      "abstract": false
+    }
+  },
+  "exposures": {
+    "Traveler": {
+      "displayName": "Traveler",
+      "contents": ["MedicalExpenses!", "TripCancellation?", "BaggageLoss?"],
+      "data": {
+        "travelerName": { "displayName": "Traveler Name", "type": "string", "maxLength": 200 },
+        "dateOfBirth": { "displayName": "Date of Birth", "type": "date" },
+        "passportCountry": { "displayName": "Passport Country", "type": "string", "maxLength": 100 }
+      },
+      "abstract": false
+    }
+  },
+  "coverages": {
+    "MedicalExpenses": {
+      "displayName": "Medical Expenses",
+      "coverageTerms": ["MedicalExpensesLimit!", "MedicalExpensesDeductible!"],
+      "charges": ["Premium"],
+      "abstract": false
+    },
+    "TripCancellation": {
+      "displayName": "Trip Cancellation",
+      "coverageTerms": ["TripCancellationLimit!"],
+      "charges": ["Premium"],
+      "abstract": false
+    },
+    "BaggageLoss": {
+      "displayName": "Baggage Loss",
+      "coverageTerms": ["BaggageLossLimit!"],
+      "charges": ["Premium"],
+      "abstract": false
+    }
+  },
+  "coverageTerms": {
+    "MedicalExpensesLimit": {
+      "type": "limit",
+      "displayName": "Medical Expenses Limit",
+      "options": {
+        "med50000": { "displayName": "$50,000", "value": 50000 },
+        "*med100000": { "displayName": "$100,000", "value": 100000 },
+        "med250000": { "displayName": "$250,000", "value": 250000 }
+      }
+    },
+    "MedicalExpensesDeductible": {
+      "type": "deductible",
+      "displayName": "Medical Expenses Deductible",
+      "options": {
+        "*medDed0": { "displayName": "No Deductible", "value": 0 },
+        "medDed100": { "displayName": "$100", "value": 100 },
+        "medDed250": { "displayName": "$250", "value": 250 }
+      }
+    },
+    "TripCancellationLimit": {
+      "type": "limit",
+      "displayName": "Trip Cancellation Limit",
+      "options": {
+        "trip2500": { "displayName": "$2,500", "value": 2500 },
+        "*trip5000": { "displayName": "$5,000", "value": 5000 },
+        "trip10000": { "displayName": "$10,000", "value": 10000 }
+      }
+    },
+    "BaggageLossLimit": {
+      "type": "limit",
+      "displayName": "Baggage Loss Limit",
+      "options": {
+        "*bag1500": { "displayName": "$1,500", "value": 1500 },
+        "bag2500": { "displayName": "$2,500", "value": 2500 }
+      }
+    }
+  },
+  "charges": {
+    "Premium": { "category": "premium" }
+  }
+}
