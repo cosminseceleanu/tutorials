@@ -1,0 +1,4 @@
+{
+  "version" : 1,
+  "paths" : [ "tenant-config/config.json" ]
+}
